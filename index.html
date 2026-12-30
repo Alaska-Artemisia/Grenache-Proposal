@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A better website for Grenache</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2F1EC; --card:#FFFFFF; --ink:#17201A; --muted:#5A6560;
+    --line:#D7D9D2; --accent:#17201A; --gold:#9C7B45;
+    --measure:40rem;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Karla',system-ui,-apple-system,'Helvetica Neue',sans-serif;
+    font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:68rem;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+  .measure{max-width:var(--measure)}
+
+  h1,h2,h3{font-family:'Cormorant Garamond',Garamond,Georgia,serif;font-weight:500;letter-spacing:-0.012em;margin:0}
+  h1{font-size:clamp(2.9rem,7vw,4.8rem);line-height:1.0;font-weight:400}
+  h2{font-size:clamp(2rem,4vw,2.9rem);line-height:1.08;font-weight:400}
+  h3{font-size:clamp(1.4rem,2.6vw,1.8rem);line-height:1.2}
+  p{margin:0 0 1.1em}
+  a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--gold)}
+  strong{font-weight:600}
+
+  .eyebrow{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 1.4rem}
+
+  header.hero{padding:clamp(3.5rem,9vw,7rem) 0 clamp(2.5rem,5vw,4rem)}
+  header.hero h1{max-width:18ch}
+  .lede{font-size:clamp(1.1rem,1.9vw,1.3rem);line-height:1.55;margin-top:1.8rem}
+
+  section{padding:clamp(2.75rem,6vw,4.5rem) 0;border-top:1px solid var(--line)}
+  section > .wrap > h2{margin-bottom:1.6rem}
+
+  .intro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));gap:clamp(1.5rem,4vw,3.5rem)}
+
+  figure{margin:0}
+  .shot{display:block;width:100%;height:auto;border:1px solid var(--line);background:var(--card)}
+  figcaption{font-size:.84rem;color:var(--muted);margin-top:.6rem}
+
+  .design{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);gap:clamp(1rem,2.4vw,1.75rem);align-items:start;margin-top:1.4rem}
+  @media (max-width:720px){ .design{grid-template-columns:1fr} .design .phone{max-width:16rem} }
+
+  .design-block + .design-block{margin-top:clamp(2.5rem,5vw,4rem)}
+  .design-block h3{margin-bottom:.4rem}
+  .design-block .blurb{color:var(--muted);max-width:52ch;margin:0}
+  .pick{display:inline-block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+        color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:.18rem .6rem;margin-left:.6rem;vertical-align:.18em}
+
+  ul.dirs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(24rem,100%),1fr));gap:clamp(.9rem,1.8vw,1.4rem)}
+  ul.dirs li{border:1px solid var(--line);padding:1.3rem 1.4rem}
+  ul.dirs b{display:block;font-family:'Cormorant Garamond',Garamond,Georgia,serif;font-weight:600;font-size:1.32rem;margin-bottom:.3rem}
+  ul.dirs span{color:var(--muted);font-size:.95rem;line-height:1.55}
+
+  .diagram{margin:2rem 0 2.25rem}
+  .diagram svg{display:block;width:100%;height:auto}
+
+  table{width:100%;border-collapse:collapse;margin:1.5rem 0 0;font-size:.97rem}
+  th,td{text-align:left;padding:.85rem 1rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom-color:var(--ink)}
+  td:first-child{font-weight:600;white-space:nowrap}
+  td.price{white-space:nowrap;font-family:'Cormorant Garamond',Garamond,Georgia,serif;font-weight:600;font-size:1.5rem}
+  @media (max-width:680px){
+    thead{display:none}
+    tr{display:block;border-bottom:1px solid var(--line);padding:.9rem 0}
+    td{display:block;border:0;padding:.15rem 0}
+    td:first-child{white-space:normal;font-size:1.05rem}
+    td.price{margin-top:.4rem}
+  }
+
+  .note{font-size:.95rem;color:var(--muted);max-width:56ch;margin-top:1.1rem}
+
+  ul.ticks{list-style:none;margin:1.2rem 0 0;padding:0;max-width:var(--measure)}
+  ul.ticks li{position:relative;padding:.45rem 0 .45rem 1.6rem;border-bottom:1px solid var(--line)}
+  ul.ticks li::before{content:"";position:absolute;left:0;top:1.05em;width:.42rem;height:.42rem;border-radius:50%;background:var(--gold)}
+
+  .signoff{border-top:1px solid var(--line);padding:clamp(2.5rem,6vw,4rem) 0 clamp(3.5rem,8vw,6rem)}
+  .card{background:var(--card);border:1px solid var(--line);padding:clamp(1.4rem,3vw,2rem)}
+  .contact{font-family:'Cormorant Garamond',Garamond,Georgia,serif;font-weight:600;font-size:1.5rem;margin:0}
+  .contact span{display:block;font-family:'Karla',sans-serif;font-size:1rem;color:var(--muted);margin-top:.3rem}
+
+  @media print{
+    @page{size:A4;margin:14mm 13mm}
+    body{background:#fff;font-size:10.5pt}
+    .wrap{max-width:none;padding:0}
+    section{padding:0 0 8mm;border-top:1px solid var(--line);break-inside:auto}
+    /* every section starts its own page, so a heading is never stranded from its content */
+    section + section{break-before:page;border-top:0;padding-top:0}
+    .signoff{break-inside:avoid;border-top:0;padding:10mm 0 0}
+    section > .wrap > h2{break-after:avoid}
+    section > .wrap > h2 + p, section > .wrap > h2 + p + p{break-after:avoid}
+    .diagram, ul.dirs, table{break-before:avoid}
+    header.hero{padding:0 0 8mm}
+    h1{font-size:30pt}
+    h2{font-size:19pt;break-after:avoid}
+    h3{font-size:13pt;break-after:avoid}
+    p,li,tr,figure,.card{break-inside:avoid}
+    .design{break-inside:avoid;gap:6mm;align-items:start;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
+    .design img{width:100%;height:auto;max-height:none}
+    .design .phone{max-width:none}
+    .design-block{break-inside:avoid}
+    .design-block + .design-block{margin-top:10mm}
+    ul.dirs{grid-template-columns:1fr 1fr}
+    .intro-grid{gap:6mm}
+    ul.dirs{gap:4mm}
+    ul.dirs li{break-inside:avoid}
+    .diagram{break-inside:avoid;margin:6mm 0}
+    table{font-size:9pt;margin-top:4mm}
+    th,td{padding:2.1mm 3mm}
+    .diagram{margin:4mm 0 2mm}
+    .diagram svg{max-width:152mm}
+    .note{margin-top:4mm}
+    .shot{border:1px solid #ccc}
+    a{text-decoration-color:#bbb}
+    .signoff{break-inside:avoid;padding:8mm 0 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Proposal · 30 December 2026</p>
+    <h1>A better website for Grenache</h1>
+    <p class="lede measure">Grenache already has the look: the lamps, the timber bar, the fire, the cypress at the window. The website just doesn’t show its full potential yet. Here are two designs built from your own photos, four more directions in outline, and a proposal to build the one you like.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="intro-grid">
+      <div>
+        <h2>A quick introduction</h2>
+      </div>
+      <div class="measure">
+        <p>I’m a web developer and photographer, so the site and the pictures on it all come from the same person. Photographs get shot for the page they will sit on, rather than chosen afterwards to fill a space. I’ve found that always works out better.</p>
+        <p>Two sites I built and manage: <a href="https://relaisstudio.com">Relais Studio</a>, which supplies robes and guestwear to hotels, spas and wellness studios, and <a href="https://meandlia.com">Me + Lia</a>, a Melbourne sleepwear label. Relais sells to venues, so that work sits close to yours. Photography that has to make a room feel a certain way, and pages that answer a customer’s questions without them having to ring.</p>
+        <p>Most owners know exactly what makes their place worth the trip, and it usually gets lost on the way to the website. I would plan on spending the first conversation drawing that out. What you’d say to someone standing at the bar, and then build around it. We would then refine it until the words sound like you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Two initial ideas</h2>
+    <p class="measure">Each one is shown on a computer and then on a phone, which is where most people will see it. The dishes and wines shown are all just examples, there to show the layout.</p>
+
+    <div class="design-block">
+      <h3>Lamplight <span class="pick">My pick</span></h3>
+      <p class="blurb">Dark, warm and unhurried, like walking in on a winter night. It sells the evening: a glass, the fire, then dinner.</p>
+      <div class="design">
+        <figure><img class="shot" src="img/desk_Lamplight.png" alt="Lamplight homepage on a computer: amber lamps behind the words One glass, then dinner"></figure>
+        <figure class="phone"><img class="shot" src="img/phone_Lamplight.png" alt="Lamplight homepage on a phone"></figure>
+      </div>
+    </div>
+
+    <div class="design-block">
+      <h3>The Cypress</h3>
+      <p class="blurb">Light, quiet and spacious, with the old tree as the thing people remember. It suits long summer afternoons and visitors who don’t know you yet.</p>
+      <div class="design">
+        <figure><img class="shot" src="img/desk_Cypress.png" alt="The Cypress homepage on a computer: the words A table by the old cypress beside the tree through the front window"></figure>
+        <figure class="phone"><img class="shot" src="img/phone_Cypress.png" alt="The Cypress homepage on a phone"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Four more directions</h2>
+    <p class="measure">Sketches rather than built pages, so you have a wider choice before making any decision. Any of them can be drawn up properly.</p>
+    <ul class="dirs">
+      <li><b>The List</b><span>The wine is the first thing you see, not a photo. The full list by colour, with the few you always have open sitting at the top and anything new marked. Plain and easy to read, more like a good menu than a magazine. Suits you if wine is the main reason people come.</span></li>
+      <li><b>The Kitchen</b><span>Food leads. A few big photos of dishes, the menu near the top, and the wine alongside it rather than in front of it. Suits you if you want to be known as somewhere to eat dinner, not only somewhere to drink.</span></li>
+      <li><b>The Long Table</b><span>Built around a full room: people at the bar, a group at a table, a night underway. Warm and busy rather than quiet, and it does the selling for functions and big bookings. Suits you if you want more weekends and more group bookings.</span></li>
+      <li><b>Thompson Avenue</b><span>The site as a local’s guide rather than a brochure: this week at Grenache, what the kitchen is cooking, which growers are in the racks, where to park. Changes often and gives your events a proper home. Suits you if you want regulars as much as visitors.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How the updated site could be organised</h2>
+    <p class="measure">Six pages. Booking is one tap away on every one of them. Guests rate Grenache <a href="https://www.opentable.com.au/r/grenache-wine-bar-cowes">4.6 out of 5 on OpenTable</a> and 4.7 from 354 reviews on Google. Both excellent. The site doesn’t pass much of that on yet to someone looking up details before they book. This structure is aimed at addressing that.</p>
+    <p class="measure">Hours are the clearest example. Google lists you seven days, OpenTable says Wednesday to Saturday, and <a href="https://www.instagram.com/grenachebar/">your Instagram</a> says six days, closed Mondays. Three sources, three answers, and the website settles none of them.</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 760 330" role="img" aria-label="Six pages, and booking is one tap from every one" font-size="13" font-family="Karla, sans-serif">
+        <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9AA29C"/></marker></defs>
+        <text x="24" y="28" font-size="15" font-weight="600" fill="#17201A" font-family="Cormorant Garamond, Garamond, Georgia, serif" font-weight="600">Six pages, and booking is one tap from every one</text>
+        <rect x="290" y="56" width="180" height="48" rx="8" fill="none" stroke="#9AA29C" stroke-width="1.25"/>
+        <text x="380" y="85" text-anchor="middle" font-weight="600" fill="#17201A">Home</text>
+        <g fill="none" stroke="#9AA29C" stroke-width="1.25">
+          <path d="M380 104V140"/><path d="M88 140H672"/>
+          <path d="M88 140V172" marker-end="url(#a)"/><path d="M234 140V172" marker-end="url(#a)"/><path d="M380 140V172" marker-end="url(#a)"/><path d="M526 140V172" marker-end="url(#a)"/><path d="M672 140V172" marker-end="url(#a)"/>
+          <path d="M88 220V258" marker-end="url(#a)"/><path d="M234 220V258" marker-end="url(#a)"/><path d="M380 220V258" marker-end="url(#a)"/><path d="M526 220V258" marker-end="url(#a)"/><path d="M672 220V258" marker-end="url(#a)"/>
+        </g>
+        <g fill="none" stroke="#9AA29C" stroke-width="1.25">
+          <rect x="24" y="172" width="128" height="48" rx="8"/><rect x="170" y="172" width="128" height="48" rx="8"/><rect x="316" y="172" width="128" height="48" rx="8"/><rect x="462" y="172" width="128" height="48" rx="8"/><rect x="608" y="172" width="128" height="48" rx="8"/>
+        </g>
+        <g fill="#17201A" text-anchor="middle">
+          <text x="88" y="200">Menu</text><text x="234" y="200">Wine</text><text x="380" y="200">What’s on</text><text x="526" y="200">Functions</text><text x="672" y="200">Visit</text>
+        </g>
+        <rect x="24" y="258" width="712" height="44" rx="8" fill="#9C7B45" fill-opacity="0.12" stroke="#9C7B45" stroke-width="2"/>
+        <text x="380" y="285" text-anchor="middle" font-weight="600" fill="#17201A">Book a table · OpenTable, from every page</text>
+      </svg>
+    </div>
+
+    <table>
+      <thead><tr><th>Page</th><th>What it does</th><th>How often it changes</th></tr></thead>
+      <tbody>
+        <tr><td>Home</td><td>Sets the mood, shows tonight’s hours, leads to the menu and booking</td><td>Each season (if needed)</td></tr>
+        <tr><td>Menu</td><td>Food and cocktails, as a page that reads well on a phone</td><td>When the menu does</td></tr>
+        <tr><td>Wine</td><td>A changing selection with a sample list, by type. Most bottles under $100</td><td>As needed</td></tr>
+        <tr><td>What’s on</td><td>Regular nights and winemaker dinners in one calm list, with booking links</td><td>Monthly</td></tr>
+        <tr><td>Functions</td><td>The rooms, group sizes and a short enquiry form</td><td>Rarely</td></tr>
+        <tr><td>Visit</td><td>Hours, holiday trading, map, parking, access and phone</td><td>Before each holiday</td></tr>
+      </tbody>
+    </table>
+
+    <p class="note">What’s On matters most after the menu. Your events all look good, but each poster has a different look and disappears down the feed. One page gives them a home, and improves consistency. Instagram can easily link to it.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The offer</h2>
+    <p class="measure">One fixed price to design, write and launch the site. Photography and ongoing care are optional.</p>
+
+    <table>
+      <thead><tr><th></th><th>What you get</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td>New website</td><td>All six pages in your chosen design, written and loaded with your menus. OpenTable bookings stay as they are</td><td class="price">$1,200</td></tr>
+        <tr><td>Photography<br><span style="font-weight:400;color:var(--muted);font-size:.9rem">optional</span></td><td>A two-hour evening session, with two hours of editing: the room, the bar, a few dishes and bottles. Around 100 edited selects, also useable on Instagram</td><td class="price">$320</td></tr>
+        <tr><td>Ongoing care<br><span style="font-weight:400;color:var(--muted);font-size:.9rem">optional</span></td><td>Menu, wine list, events and holiday-hours updates, plus one seasonal refresh of the homepage. No monthly fee and no lock-in. Most months there is nothing to do, and a menu change is usually under an hour</td><td class="price">$80<span style="font-family:'Karla',sans-serif;font-size:.85rem;color:var(--muted);display:block">an hour, as needed</span></td></tr>
+      </tbody>
+    </table>
+
+    <p class="note">The $1,200 is an introductory rate. Grenache would be my first venue on Phillip Island, and in return I’d like to use the finished site and the photographs in my portfolio.</p>
+
+    <div class="intro-grid" style="margin-top:2.4rem">
+      <div class="measure">
+        <h3 style="margin-bottom:.8rem">The website price also includes</h3>
+        <ul class="ticks" style="margin-top:.4rem">
+          <li>Matching your hours on Google, OpenTable and Visit Phillip Island</li>
+          <li>Menus as real pages that read well on a phone, not PDFs</li>
+          <li>Two rounds of changes</li>
+          <li>A half-hour lesson so your team can change a price or a dish themselves</li>
+        </ul>
+      </div>
+      <div class="measure">
+        <h3 style="margin-bottom:.8rem">Ownership and access</h3>
+        <p>You own the website, the domain and every login from day one. The site can stay on Squarespace, which you use now.</p>
+        <p>On logins and how the work actually gets done, I’m happy to fit in with whatever suits you — building on a copy of the site, being added as a contributor for the build and removed afterwards, or sitting down together and doing it on your screen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Next step</h2>
+    <p class="measure">Pick one of the six directions, or tell me which parts of each you like. If you’d like my view, I’d build Lamplight. It has the most personality of the six, and it makes the most of the lamps and the timber bar, which are the first things you notice walking in.</p>
+    <p class="measure">The site can go live about two weeks after we have:</p>
+    <ul class="ticks">
+      <li>Your current wine, drinks and food menus, with prices</li>
+      <li>Confirmed opening hours, including holidays</li>
+      <li>The original files for the photos you like, or a yes to the photo session</li>
+      <li>Access to your Squarespace account</li>
+    </ul>
+  </div>
+</section>
+
+<div class="signoff">
+  <div class="wrap">
+    <div class="card measure">
+      <p style="margin-bottom:1rem">I’d be happy to come in and discuss this with you any time that suits.</p>
+      <p class="contact">David Anderson
+        <span>0434 660 693 · <a href="mailto:da@heyleyholdings.com">da@heyleyholdings.com</a></span>
+      </p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
